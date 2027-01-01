@@ -24,3 +24,15 @@ button {
   color: white;
   cursor: pointer;
 }
+
+.rating button {margin: 0 0.3rem;}
+.knew {color: #16a34a; font-weight: bold;}
+.missed {color: #dc2626; font-weight: bold;}
+
+.score{
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1rem 0;
+  font-weight: bold;
+}

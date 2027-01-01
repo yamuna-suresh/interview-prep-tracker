@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import Card from "./components/Card"
 
 const questions = [
@@ -29,11 +30,39 @@ const questions = [
 ];
 
 function App() {
+  const [ratings, setRatings] = useState(() => {
+    const saved = localStorage.getItem("ratings");
+    return saved ? JSON.parse(saved) : {};
+  });
+
+  useEffect(() => {
+    localStorage.setItem("ratings", JSON.stringify(ratings));
+  }, [ratings]);
+  
+  const values = Object.values(ratings);
+  const knewCount = values.filter((v) => v === true).length;
+  const missedCount = values.filter((v) => v === false).length;
+  const remaining = questions.length - values.length;
+
+  function handleRate(id, knewIt) {
+    setRatings({ ...ratings, [id]: knewIt });
+  }
+
   return (
     <div>
       <h1>Interview Prep Tracker</h1>
+      <div className="score">
+        <span>Knew: {knewCount}</span>
+        <span>Missed: {missedCount}</span>
+        <span>Remaining: {remaining}</span>
+      </div>
       {questions.map((q) => (
-        <Card key={q.id} question={q.question} answer={q.answer} />
+        <Card key={q.id}
+        question={q.question} 
+        answer={q.answer}
+        rating={ratings[q.id]}
+        onRate={(knewIt) => handleRate(q.id, knewIt)}
+         />
       ))}
     </div>
   );
